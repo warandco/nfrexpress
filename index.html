@@ -369,7 +369,7 @@ const byId=id=>STOPS.find(s=>s.id===id);
 const FAQ = [
   ["Do I need a ticket to ride?","No. The NFR Express is free for all rodeo fans. Head to any pickup location below."],
   ["What are the service hours?",`Pre-event buses run ${SERVICE.pre} to the Thomas & Mack Center. Post-event buses run ${SERVICE.post} back to the host hotels. Every performance starts at ${SERVICE.start}.`],
-  ["How often do buses leave my hotel?",`Before the rodeo, it depends on the stop: some depart every 10 to 20 minutes, others hourly at 4:00, 5:00 and 6:00 PM. <a href="#locations">Find your hotel</a> to see its departure schedule. After the rodeo, buses leave the Thomas & Mack Center continuously from 8:15 to 9:45 PM. An NFR Express Ambassador is posted at every pickup if you have questions. Departure times are subject to change, so check back here for the latest info.`,true],
+  ["How often do buses leave my hotel?",`Before the rodeo, it depends on the stop: some depart every 10 to 20 minutes, others hourly at 4:00, 5:00 and 6:00 PM. <a href="#locations">Find your hotel</a> to see its departure schedule. After the rodeo, buses leave the Thomas & Mack Center continuously from 8:15 to 9:45 PM. An NFR Express Ambassador is posted at every pickup if you have questions. Departure times and frequency are subject to change. Congestion at the event or on the Strip can cause delays.`,true],
   ["My hotel isn't listed. Can I still ride?","Yes. Buses only stop at the locations listed here, so ride from whichever one is closest to where you're staying."],
   ["Does the Cowboy Christmas shuttle bring me back to the convention center?","No. Route 1 is a one-way express to the Thomas & Mack Center. Buses never return to the Las Vegas Convention Center, so plan another way back if your car is parked there."],
   ["Who do I contact with questions?",`<span class="who-list"><span><b>Day-of shuttle help:</b> the NFR Express Ambassador at your pickup.</span><span><b>Wheelchair lift bus requests:</b> <a href="#accessible">${ADA.email} or ${ADA.phone}</a>, before ${ADA.cutoff} on the day you ride.</span><span><b>Lost items:</b> Lost &amp; Found at the <a href="https://www.thomasandmack.com/" target="_blank" rel="noopener">Thomas &amp; Mack Center</a>.</span><span><b>Tickets, schedules and event info:</b> <a href="https://nfrexperience.com/" target="_blank" rel="noopener">NFRExperience.com</a>.</span><span><b>Anything else about the shuttle:</b> <a href="mailto:contact@thewtg.com">contact@thewtg.com</a>.</span></span>`,true],
@@ -529,7 +529,7 @@ function detail(s){
             <dt>Pre-event</dt><dd>${SERVICE.pre}${s.freq?`<span class="sub">Departures: ${esc(s.freq.replace(/^Every/,"every").replace(/^Hourly/,"hourly"))}</span>`:""}${/^Hourly/.test(s.freq||"")?`<span class="sub tip">Take the 4:00 or 5:00 PM bus to arrive before the 5:45 PM start.</span>`:""}</dd>
             <dt>Post-event</dt><dd>${s.oneway?"No return service":SERVICE.post+" from Thomas &amp; Mack Center<span class=\"sub\">Buses run continuously</span>"}</dd>
           </dl>
-          <p class="fine">Departure times are subject to change, so check back here for the latest info.</p>
+          <p class="fine">Departure times and frequency are subject to change. Congestion at the event or on the Strip can cause delays.</p>
         </div>
       </div>
       <div class="media">

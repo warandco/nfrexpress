@@ -282,7 +282,7 @@ footer b{color:var(--navy-ink)}
 
 <footer>
   <div class="wrap">
-    <div><b>NFR Express shuttle</b> operated by <a href="https://www.thewtg.com" target="_blank" rel="noopener">W Transportation Group</a><div class="legal-line">© 2026 W Transportation Group, LLC · <a href="#privacy">Privacy Notice</a></div></div>
+    <div><b>NFR Express shuttle</b> operated by <a href="https://www.thewtg.com" target="_blank" rel="noopener">W Transportation Group</a><div class="legal-line">© 2026 W Transportation Group, LLC · <a href="#privacy">Privacy Notice</a> · <a href="#accessibility">Accessibility</a></div></div>
     <div>Tickets, events and hotel offers: <a href="https://nfrexperience.com/" target="_blank" rel="noopener">nfrexperience.com</a></div>
   </div>
 </footer>
@@ -552,6 +552,28 @@ function detail(s){
 }
 
 
+function accessibility(){
+  return `<div class="view"><section class="block"><div class="wrap legal">
+    <a class="crumb" href="#">← Back to NFR Express</a>
+    <h1>Accessibility Statement</h1>
+    <p class="updated">Last updated December 24, 2026</p>
+    <h2>Our goal</h2>
+    <p>We want every rodeo fan to be able to use this site to find their ride, including people who use screen readers, keyboards, magnification or voice control. We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.1, Level AA.</p>
+    <h2>What we've done</h2>
+    <ul>
+      <li>Every page works with a keyboard alone, with a visible focus outline and a "Skip to main content" link.</li>
+      <li>Pickup photos and property maps have text descriptions, and boarding directions are written out on every pickup page.</li>
+      <li>Text meets WCAG contrast levels in both light and dark mode, and the site supports zoom and your device's reduced-motion setting.</li>
+      <li>Moving between pages announces the new page to screen readers.</li>
+    </ul>
+    <h2>Known limits</h2>
+    <p>Property maps are images. If a map is hard to read, the written directions and the Google Maps link on each pickup page give the same information. Embedded videos come from YouTube, and their captions and player controls are managed by YouTube.</p>
+    <h2>Wheelchair lift buses</h2>
+    <p>Riders who need a wheelchair lift bus can request one. See <a href="#accessible">Wheelchair lift buses</a> for how and when to request.</p>
+    <h2>Tell us about a problem</h2>
+    <p>If something on this site is hard to use, or you need information in another format, email <a href="mailto:${ADA.email}">${ADA.email}</a> or call <span style="white-space:nowrap">${ADA.phone}</span>. Tell us the page and what happened, and we'll respond as soon as we can.</p>
+  </div></section></div>`;
+}
 function privacy(){
   return `<div class="view"><section class="block"><div class="wrap legal">
     <a class="crumb" href="#">← Back to NFR Express</a>
@@ -593,8 +615,9 @@ let firstRoute=true,lastStop=null;
 function route(){const first=firstRoute;firstRoute=false;
   const h=decodeURIComponent(location.hash.slice(1)),s=STOPS.find(x=>x.id===h);
   document.querySelectorAll("[data-nav]").forEach(a=>a.removeAttribute("aria-current"));
-  if(!onDetail&&(s||h==="privacy"))homeY=window.scrollY;
+  if(!onDetail&&(s||h==="privacy"||h==="accessibility"))homeY=window.scrollY;
   if(s){lastStop=s.id;app.innerHTML=detail(s);document.title=s.n+" · NFR Express";window.scrollTo(0,0);onDetail=true;if(!first)focusView("#app h1");return}
+  if(h==="accessibility"){app.innerHTML=accessibility();document.title="Accessibility Statement · NFR Express";window.scrollTo(0,0);onDetail=true;if(!first)focusView("#app h1");return}
   if(h==="privacy"){app.innerHTML=privacy();document.title="Privacy Notice · NFR Express";window.scrollTo(0,0);onDetail=true;if(!first)focusView("#app h1");return}
   document.title="NFR Express Rider Guide";
   if(onDetail||!app.innerHTML){app.innerHTML=home();wire();onDetail=false}

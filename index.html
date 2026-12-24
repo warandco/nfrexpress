@@ -49,16 +49,16 @@ gtag('config','G-7HW8YYGVD2');
 /* Layout: Wrangler-NFR feel — navy header band with gold condensed display type, red rule, route-badge stop board, per-stop detail view routed by #hash */
 :root{
   --bg:#F7F6F2; --surface:#FFFFFF; --ink:#14213D; --muted:#5B6275; --line:#DDDAD0;
-  --navy:#13294B; --navy-ink:#F4F1E8; --gold:#9C7A3C; --gold-hi:#C9A86A; --gold-soft:#EFE6D2; --red:#A6192E; --red-fill:#A6192E;
+  --navy:#13294B; --navy-ink:#F4F1E8; --gold:#9C7A3C; --gold-hi:#C9A86A; --gold-soft:#EFE6D2; --red:#A6192E; --red-fill:#A6192E; --gold-text:#806128;
   --display:"Oswald","Arial Narrow","Roboto Condensed",Impact,sans-serif;
   --body:"Jost","Futura","Century Gothic",system-ui,sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0C1527; --surface:#14203A; --ink:#ECE9E1; --muted:#A3A9B8; --line:#26334F;
-  --navy:#081022; --navy-ink:#F4F1E8; --gold:#D4B373; --gold-hi:#D4B373; --gold-soft:#2E2817; --red:#E86A7C; --red-fill:#C02F43; color-scheme:dark}}
+  --navy:#081022; --navy-ink:#F4F1E8; --gold:#D4B373; --gold-hi:#D4B373; --gold-soft:#2E2817; --red:#E86A7C; --red-fill:#C02F43; --gold-text:#D4B373; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0C1527; --surface:#14203A; --ink:#ECE9E1; --muted:#A3A9B8; --line:#26334F;
-  --navy:#081022; --navy-ink:#F4F1E8; --gold:#D4B373; --gold-hi:#D4B373; --gold-soft:#2E2817; --red:#E86A7C; --red-fill:#C02F43; color-scheme:dark}
+  --navy:#081022; --navy-ink:#F4F1E8; --gold:#D4B373; --gold-hi:#D4B373; --gold-soft:#2E2817; --red:#E86A7C; --red-fill:#C02F43; --gold-text:#D4B373; color-scheme:dark}
 
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
@@ -70,6 +70,7 @@ h2{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-sp
 h3{font-size:1.05rem;font-weight:700}
 .skip{position:absolute;left:max(16px,env(safe-area-inset-left,0px));top:-60px;z-index:20;background:var(--gold-hi);color:#13294B;padding:10px 16px;border-radius:4px;font-weight:600;text-decoration:none}.skip:focus{top:calc(env(safe-area-inset-top,0px) + 8px)}
 #app:focus,[data-focus-target]:focus{outline:none}
+.season{background:var(--gold-soft);color:var(--ink);border-bottom:1px solid var(--line);font-size:.95rem;line-height:1.45}.season .wrap{padding-block:12px}.season b{font-weight:600}
 .eyebrow{font-family:var(--display);font-weight:500;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
@@ -173,7 +174,7 @@ section.block + section.block{border-top:1px solid var(--line)}
 .walk-card p{margin:0 0 10px;color:var(--muted)}
 .walk-card p:last-child{margin-bottom:0}
 .walk-card .caution{background:var(--gold-soft);color:var(--ink);border-radius:4px;padding:10px 12px;font-size:.93rem}
-.ada-sub{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(1.25rem,2.6vw,1.55rem);color:var(--gold);margin:0 0 18px;padding-top:28px;border-top:1px solid var(--line)}
+.ada-sub{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(1.25rem,2.6vw,1.55rem);color:var(--gold-text,var(--gold));margin:0 0 18px;padding-top:28px;border-top:1px solid var(--line)}
 .contact{display:grid;gap:12px;margin:14px 0 18px}
 .contact dt{font-family:var(--display);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .contact dd{margin:2px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:1.15rem;font-weight:600;overflow-wrap:anywhere}
@@ -278,6 +279,7 @@ footer b{color:var(--navy-ink)}
   </div>
 </header>
 
+<div class="season" role="note"><div class="wrap"><b>2026 service has ended. 2027 details coming soon.</b> Pickup locations and times may change for 2027.</div></div>
 <main id="app" tabindex="-1"></main>
 
 <footer>

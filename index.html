@@ -49,16 +49,16 @@ gtag('config','G-7HW8YYGVD2');
 /* Layout: Wrangler-NFR feel — navy header band with gold condensed display type, red rule, route-badge stop board, per-stop detail view routed by #hash */
 :root{
   --bg:#F7F6F2; --surface:#FFFFFF; --ink:#14213D; --muted:#5B6275; --line:#DDDAD0;
-  --navy:#13294B; --navy-ink:#F4F1E8; --gold:#9C7A3C; --gold-hi:#C9A86A; --gold-soft:#EFE6D2; --red:#A6192E;
+  --navy:#13294B; --navy-ink:#F4F1E8; --gold:#9C7A3C; --gold-hi:#C9A86A; --gold-soft:#EFE6D2; --red:#A6192E; --red-fill:#A6192E;
   --display:"Oswald","Arial Narrow","Roboto Condensed",Impact,sans-serif;
   --body:"Jost","Futura","Century Gothic",system-ui,sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0C1527; --surface:#14203A; --ink:#ECE9E1; --muted:#A3A9B8; --line:#26334F;
-  --navy:#081022; --navy-ink:#F4F1E8; --gold:#D4B373; --gold-hi:#D4B373; --gold-soft:#2E2817; --red:#D9475A; color-scheme:dark}}
+  --navy:#081022; --navy-ink:#F4F1E8; --gold:#D4B373; --gold-hi:#D4B373; --gold-soft:#2E2817; --red:#E86A7C; --red-fill:#C02F43; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0C1527; --surface:#14203A; --ink:#ECE9E1; --muted:#A3A9B8; --line:#26334F;
-  --navy:#081022; --navy-ink:#F4F1E8; --gold:#D4B373; --gold-hi:#D4B373; --gold-soft:#2E2817; --red:#D9475A; color-scheme:dark}
+  --navy:#081022; --navy-ink:#F4F1E8; --gold:#D4B373; --gold-hi:#D4B373; --gold-soft:#2E2817; --red:#E86A7C; --red-fill:#C02F43; color-scheme:dark}
 
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
@@ -68,6 +68,8 @@ a{color:inherit}
 h1,h2,h3{text-wrap:balance;margin:0}
 h2{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.1;color:var(--gold)}
 h3{font-size:1.05rem;font-weight:700}
+.skip{position:absolute;left:max(16px,env(safe-area-inset-left,0px));top:-60px;z-index:20;background:var(--gold-hi);color:#13294B;padding:10px 16px;border-radius:4px;font-weight:600;text-decoration:none}.skip:focus{top:calc(env(safe-area-inset-top,0px) + 8px)}
+#app:focus,[data-focus-target]:focus{outline:none}
 .eyebrow{font-family:var(--display);font-weight:500;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
@@ -137,7 +139,7 @@ section.block + section.block{border-top:1px solid var(--line)}
 .route a b{font-weight:700}
 .route a:hover b{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
 .route a span{display:block;font-size:.9rem;color:var(--muted)}
-.route a span.new-tag,.az a span.new-tag,.new-tag{display:inline-block;vertical-align:2px;margin-left:8px;padding:2px 7px;border-radius:999px;background:var(--red);color:#fff;font-family:var(--display);font-size:.62rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;line-height:1.5}
+.route a span.new-tag,.az a span.new-tag,.new-tag{display:inline-block;vertical-align:2px;margin-left:8px;padding:2px 7px;border-radius:999px;background:var(--red-fill);color:#fff;font-family:var(--display);font-size:.62rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;line-height:1.5}
 .empty{color:var(--muted);padding:20px 0;grid-column:1/-1}
 .near{grid-column:1/-1;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:6px;padding:18px 20px;margin:12px 0 8px}
 .near p{margin:6px 0 12px}
@@ -199,7 +201,7 @@ section.block + section.block{border-top:1px solid var(--line)}
 .dhead .addr{color:var(--muted);margin-top:6px}
 .btns{display:flex;gap:8px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;padding:10px 16px;border-radius:4px;font-family:var(--display);text-transform:uppercase;letter-spacing:.08em;font-size:.85rem;text-decoration:none;border:1px solid var(--line);background:var(--surface)}
-.btn.primary{background:var(--red);color:#fff;border-color:var(--red)}
+.btn.primary{background:var(--red-fill);color:#fff;border-color:var(--red-fill)}
 .dgrid{display:grid;grid-template-columns:1fr 1.15fr;gap:28px;align-items:start}
 @media (max-width:820px){.dgrid{grid-template-columns:1fr}}
 .dgrid > *{min-width:0}
@@ -263,6 +265,7 @@ footer b{color:var(--navy-ink)}
 @media (prefers-reduced-motion:no-preference){.view{animation:in .25s ease-out}@keyframes in{from{transform:translateY(6px)}to{transform:none}}}
 </style>
 
+<a class="skip" href="#app" id="skip">Skip to main content</a>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#"><svg class="seal" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#13294B" stroke="#C9A86A" stroke-width="4"/><path d="M11 41 V25 Q11 21 15 21 H47 Q53 21 53 27 V41 Z" fill="#C9A86A"/><rect x="15" y="24.5" width="7" height="7" rx="1" fill="#13294B"/><rect x="24" y="24.5" width="7" height="7" rx="1" fill="#13294B"/><rect x="33" y="24.5" width="7" height="7" rx="1" fill="#13294B"/><path d="M43 24.5 H47.5 Q50.5 24.5 50.5 27.5 V31.5 H43 Z" fill="#13294B"/><rect x="11" y="35" width="42" height="1.6" fill="#13294B"/><circle cx="20" cy="42" r="4.5" fill="#13294B"/><circle cx="20" cy="42" r="2.2" fill="#C9A86A"/><circle cx="44" cy="42" r="4.5" fill="#13294B"/><circle cx="44" cy="42" r="2.2" fill="#C9A86A"/></svg><span><b>NFR Express</b><small>Free shuttle · Dec 3–12, 2026</small></span></a>
@@ -275,7 +278,7 @@ footer b{color:var(--navy-ink)}
   </div>
 </header>
 
-<main id="app"></main>
+<main id="app" tabindex="-1"></main>
 
 <footer>
   <div class="wrap">
@@ -585,19 +588,22 @@ function wire(){
 let onDetail=false,homeY=0;
 try{history.scrollRestoration="manual"}catch(_){}
 function track(){try{(window.dataLayer=window.dataLayer||[]).push({event:"nfr_page_view",page_path:location.pathname+location.hash,page_title:document.title});if(typeof gtag==="function")gtag("event","page_view",{page_location:location.href,page_title:document.title})}catch(_){}}
-function route(){
+function focusView(sel){const el=sel&&document.querySelector(sel)||app.querySelector("h1,h2");if(!el)return;if(!el.hasAttribute("tabindex")){el.setAttribute("tabindex","-1");el.setAttribute("data-focus-target","")}el.focus({preventScroll:true})}
+let firstRoute=true,lastStop=null;
+function route(){const first=firstRoute;firstRoute=false;
   const h=decodeURIComponent(location.hash.slice(1)),s=STOPS.find(x=>x.id===h);
   document.querySelectorAll("[data-nav]").forEach(a=>a.removeAttribute("aria-current"));
   if(!onDetail&&(s||h==="privacy"))homeY=window.scrollY;
-  if(s){app.innerHTML=detail(s);document.title=s.n+" · NFR Express";window.scrollTo(0,0);onDetail=true;return}
-  if(h==="privacy"){app.innerHTML=privacy();document.title="Privacy Notice · NFR Express";window.scrollTo(0,0);onDetail=true;return}
+  if(s){lastStop=s.id;app.innerHTML=detail(s);document.title=s.n+" · NFR Express";window.scrollTo(0,0);onDetail=true;if(!first)focusView("#app h1");return}
+  if(h==="privacy"){app.innerHTML=privacy();document.title="Privacy Notice · NFR Express";window.scrollTo(0,0);onDetail=true;if(!first)focusView("#app h1");return}
   document.title="NFR Express Rider Guide";
   if(onDetail||!app.innerHTML){app.innerHTML=home();wire();onDetail=false}
   const t=h&&document.getElementById(h);
-  if(t){t.scrollIntoView();const n=document.querySelector(`[data-nav="${h}"]`);n&&n.setAttribute("aria-current","page")}
-  else if(!h)window.scrollTo(0,homeY);
+  if(t){t.scrollIntoView();if(!first)focusView("#"+CSS.escape(h)+" h2, #"+CSS.escape(h)+" h1");const n=document.querySelector(`[data-nav="${h}"]`);n&&n.setAttribute("aria-current","page")}
+  else if(!h){window.scrollTo(0,homeY);if(!first&&lastStop){const l=app.querySelector(`a[href="#${lastStop}"]`);l&&l.focus({preventScroll:true})}}
 }
 window.addEventListener("hashchange",()=>{route();track()});route();
+document.getElementById("skip").addEventListener("click",e=>{e.preventDefault();focusView("#app h1, #app h2");});
 </script>
 </body>
 </html>
